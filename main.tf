@@ -149,17 +149,6 @@ resource "terracurl_request" "cis_kyma_env_binding" {
 }
 
 ###
-# Store the kubeconfig and CA certificate as resources
-###
-resource "terraform_data" "kubeconfig" {
-  input = jsondecode(terracurl_request.cis_kyma_env_binding.response).credentials.kubeconfig
-}
-
-resource "terraform_data" "ca_cert" {
-  input = base64decode(yamldecode(jsondecode(terracurl_request.cis_kyma_env_binding.response).credentials.kubeconfig).clusters.0.cluster.certificate-authority-data)
-}
-
-###
 # Store the kubeconfig and CA certificate in local files after CIS binding is available
 ###
 resource "local_sensitive_file" "kubeconfig_yaml" {

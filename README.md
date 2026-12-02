@@ -54,8 +54,6 @@ No modules.
 | [local_sensitive_file.ca_cert](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [local_sensitive_file.kubeconfig_yaml](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [terracurl_request.cis_kyma_env_binding](https://registry.terraform.io/providers/devops-rob/terracurl/latest/docs/resources/request) | resource |
-| [terraform_data.ca_cert](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
-| [terraform_data.kubeconfig](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [btp_subaccount.reuse_subaccount](https://registry.terraform.io/providers/SAP/btp/latest/docs/data-sources/subaccount) | data source |
 | [btp_subaccount_service_plan.cis](https://registry.terraform.io/providers/SAP/btp/latest/docs/data-sources/subaccount_service_plan) | data source |
 | [http_http.cis_api_token](https://registry.terraform.io/providers/hashicorp/http/latest/docs/data-sources/http) | data source |
