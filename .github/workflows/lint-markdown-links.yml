@@ -12,4 +12,4 @@ jobs:
       - name: Install md-check-link
         run: npm install -g md-check-link
       - name: Verify links
-        run: md-check-link -n 8 -c "https://raw.githubusercontent.com/kyma-project/md-check-link/main/.mlc.config.json" ./
+        run: md-check-link -n 8 -c ".mlc.config.json" ./
