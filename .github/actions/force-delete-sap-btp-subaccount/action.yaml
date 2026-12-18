@@ -27,11 +27,22 @@ runs:
     - name: Install BTP CLI
       shell: bash
       run: |
-        sudo ln -sf bash /bin/sh
-        curl -LJO https://tools.hana.ondemand.com/additional/btp-cli-linux-amd64-latest.tar.gz --cookie "eula_3_2_agreed=tools.hana.ondemand.com/developer-license-3_2.txt"
-        tar -zxf btp-cli-linux-amd64-latest.tar.gz --strip-components=1 -C /usr/local/bin
-        rm -f btp-cli-linux-amd64-latest.tar.gz
-        echo "BTP CLI downloaded into /usr/local/bin/btp"
+        # SAP publishes no versioned URL; the SHA-256 acts as a version pin.
+        # When SAP updates the CLI this step fails — verify the new binary and
+        # update this checksum via a reviewed PR.
+        # To obtain the new checksum:
+        #   curl -fsSL https://tools.hana.ondemand.com/additional/btp-cli-linux-amd64-latest.tar.gz \
+        #     --cookie "eula_3_2_agreed=tools.hana.ondemand.com/developer-license-3_2.txt" \
+        #     | shasum -a 256
+        BTP_CLI_SHA256="b1092fc2671679f80d8566d7da76be37dc5d8eee34db9d4680e6b4834057242d"
+        INSTALL_DIR="$RUNNER_TEMP/btp-cli"
+        mkdir -p "$INSTALL_DIR"
+        curl -fsSL "https://tools.hana.ondemand.com/additional/btp-cli-linux-amd64-latest.tar.gz" \
+          --cookie "eula_3_2_agreed=tools.hana.ondemand.com/developer-license-3_2.txt" \
+          -o "$RUNNER_TEMP/btp-cli.tar.gz"
+        echo "${BTP_CLI_SHA256}  $RUNNER_TEMP/btp-cli.tar.gz" | sha256sum --check --strict
+        tar -zxf "$RUNNER_TEMP/btp-cli.tar.gz" --strip-components=1 -C "$INSTALL_DIR"
+        echo "$INSTALL_DIR" >> "$GITHUB_PATH"
     - name: Force delete btp resources
       shell: bash
       run: "${{ github.action_path }}/force_delete_subaccount.sh"
