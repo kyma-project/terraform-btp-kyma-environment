@@ -1,14 +1,12 @@
 terraform {
-  # Due to cross variable validation, we must set the required version to 1.9 or higher
-  required_version = ">= 1.9.0"
+  # Cross-variable validation (validation blocks referencing other variables)
+  # requires 1.9+. The ephemeral terracurl_request token fetch and its write-only
+  # headers_wo argument in main.tf raise the floor further to 1.11.
+  required_version = ">= 1.11.0"
   required_providers {
     btp = {
       source  = "SAP/btp"
       version = "~> 1.25.0"
-    }
-    http = {
-      source  = "hashicorp/http"
-      version = "~> 3.6.0"
     }
     time = {
       source  = "hashicorp/time"
