@@ -21,9 +21,8 @@ Terraform module that creates Kyma runtime in SAP BTP platform. This includes th
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_btp"></a> [btp](#requirement\_btp) | >= 1.6.0 |
-| <a name="requirement_http"></a> [http](#requirement\_http) | >= 3.4.5 |
 | <a name="requirement_terracurl"></a> [terracurl](#requirement\_terracurl) | >= 1.2.2 |
 
 ## Providers
@@ -31,7 +30,6 @@ Terraform module that creates Kyma runtime in SAP BTP platform. This includes th
 | Name | Version |
 |------|---------|
 | <a name="provider_btp"></a> [btp](#provider\_btp) | 1.14.0 |
-| <a name="provider_http"></a> [http](#provider\_http) | 3.5.0 |
 | <a name="provider_local"></a> [local](#provider\_local) | 2.5.3 |
 | <a name="provider_terracurl"></a> [terracurl](#provider\_terracurl) | 1.2.2 |
 | <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
@@ -56,7 +54,7 @@ No modules.
 | [terracurl_request.cis_kyma_env_binding](https://registry.terraform.io/providers/devops-rob/terracurl/latest/docs/resources/request) | resource |
 | [btp_subaccount.reuse_subaccount](https://registry.terraform.io/providers/SAP/btp/latest/docs/data-sources/subaccount) | data source |
 | [btp_subaccount_service_plan.cis](https://registry.terraform.io/providers/SAP/btp/latest/docs/data-sources/subaccount_service_plan) | data source |
-| [http_http.cis_api_token](https://registry.terraform.io/providers/hashicorp/http/latest/docs/data-sources/http) | data source |
+| [terracurl_request.cis_api_token](https://registry.terraform.io/providers/devops-rob/terracurl/latest/docs/ephemeral-resources/request) | ephemeral resource |
 
 ## Inputs
 

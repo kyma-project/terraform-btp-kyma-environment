@@ -108,19 +108,25 @@ resource "time_rotating" "cis_binding_rotation" {
   rotation_minutes = 120
 }
 
-# Fetch token from CIS API using client-credential service binding
-data "http" "cis_api_token" {
+# Fetch token from CIS API using client-credential service binding.
+# Ephemeral so the OAuth access_token is never persisted to Terraform state.
+ephemeral "terracurl_request" "cis_api_token" {
   depends_on = [btp_subaccount_service_binding.cis_local_binding]
 
+  name   = "cis_api_token"
   url    = "${local.cisCredentials.uaa.url}/oauth/token?grant_type=client_credentials"
   method = "POST"
-  request_headers = {
+  headers = {
     Authorization = "Basic ${local.cisBasicAuth}"
   }
+  response_codes = [200]
+  # Populate sensitive_response instead of response so the token body is not
+  # rendered in plan output.
+  response_sensitive = true
 }
 
 resource "terracurl_request" "cis_kyma_env_binding" {
-  depends_on = [data.http.cis_api_token, btp_subaccount_environment_instance.kyma]
+  depends_on = [btp_subaccount_environment_instance.kyma]
 
   # Set name based on the time_rotation to force recreation of the binding when the rotation triggers
   name = "cis_kyma_env_binding_${replace(time_rotating.cis_binding_rotation.id, ":", "-")}"
@@ -129,23 +135,21 @@ resource "terracurl_request" "cis_kyma_env_binding" {
   method       = "PUT"
   request_body = jsonencode({ "parameters" = { "expiration_seconds" = 7200 } })
 
-  headers = {
-    Authorization = "Bearer ${jsondecode(data.http.cis_api_token.response_body).access_token}"
+  # headers and headers_wo are mutually exclusive, so all headers go here.
+  # headers_wo is never written to state, keeping the bearer token out of it.
+  # The token is read fresh on every create; since a rotation replaces this
+  # resource (name changes), headers_wo_version can stay constant.
+  headers_wo = {
+    Authorization = "Bearer ${jsondecode(ephemeral.terracurl_request.cis_api_token.sensitive_response).access_token}"
     Accept        = "application/json"
     content-type  = "application/json"
   }
+  headers_wo_version = 1
 
   response_codes = [202]
 
   # Skip a HTTP call when destroying the resource, since the binding will be deleted when the Kyma cluster is deprovisioned
   skip_destroy = true
-
-  lifecycle {
-    ignore_changes = [
-      # Ignore changes from the bearer token. They should not trigger a new binding.
-      headers, destroy_headers
-    ]
-  }
 }
 
 ###
